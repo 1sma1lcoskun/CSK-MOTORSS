@@ -2,11 +2,11 @@
    1. TEMEL SIFIRLAMA VE DEĞİŞKENLER
    ========================================= */
 :root {
-    --primary-color: #1F2937;      /* Metalik Antrasit */
-    --primary-dark: #0F172A;       /* Gece Siyahı / Lacivert */
-    --accent-color: #C9A227;       /* Şampanya Altın */
-    --bg-main: #F8FAFC;            /* Açık Gümüş Arka Plan */
-    --bg-light: #EEF2F6;           /* Çelik Gri Bölüm Arka Planı */
+    --primary-color: #1F2937;
+    --primary-dark: #0F172A;
+    --accent-color: #C9A227;
+    --bg-main: #F8FAFC;
+    --bg-light: #EEF2F6;
     --white: #FFFFFF;
     --text-dark: #1E293B;
     --text-muted: #64748B;
@@ -68,7 +68,6 @@ a {
     text-align: center;
 }
 
-/* Erişilebilirlik Yardımcıları */
 .visually-hidden {
     position: absolute;
     width: 1px;
@@ -98,7 +97,6 @@ a {
     top: 0;
 }
 
-/* Sayfa Başlık Bandı (alt sayfalar) */
 .page-hero {
     background: linear-gradient(rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.78)),
                 url('https://commons.wikimedia.org/wiki/Special:FilePath/BMW_Showroom.JPG?width=1600');
@@ -123,7 +121,7 @@ a {
 }
 
 /* =========================================
-   2. HEADER VE NAVİGASYON (ID ve Class Seçiciler)
+   2. HEADER VE NAVİGASYON
    ========================================= */
 #ana-baslik {
     background-color: var(--white);
@@ -184,7 +182,6 @@ a {
     color: var(--primary-dark);
 }
 
-/* Sayfa İçi Hızlı Gezinme */
 .sub-nav {
     background-color: var(--primary-dark);
     color: var(--bg-main);
@@ -338,7 +335,6 @@ a {
     box-shadow: var(--shadow);
 }
 
-/* Öne Çıkan Kartlar */
 .card-grid {
     display: flex;
     gap: 24px;
@@ -374,7 +370,6 @@ a {
     margin-bottom: 8px;
 }
 
-/* Medya Alanı */
 .video-wrapper {
     max-width: 850px;
     margin: 0 auto;
@@ -389,7 +384,6 @@ a {
     height: auto;
 }
 
-/* Sıralı Liste */
 .ordered-steps {
     max-width: 780px;
     margin: 25px auto 0;
@@ -482,7 +476,6 @@ a {
     font-weight: 600;
 }
 
-/* Sağ Hesap Kartı */
 .hesap-karti {
     flex: 1;
     background-color: var(--white);
@@ -647,6 +640,7 @@ textarea:focus {
 
 .mesaj-kutusu {
     margin-top: 20px;
+    margin-bottom: 20px;
     padding: 15px;
     border-radius: 8px;
     display: none;

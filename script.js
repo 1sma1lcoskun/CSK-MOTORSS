@@ -2,10 +2,14 @@
    Coşkun Galeri - Ortak JavaScript Dosyası
    Etkileşimler:
    1) Mobil açılır menü (tüm sayfalar)
-   2) Araç segment filtreleme (araclar.html)
-   3) Teklif / bütçe hesaplayıcı (araclar.html)
-   4) Test sürüşü / showroom randevu formu doğrulama (iletisim.html)
+   2) Fetch API ile data.json yükleme ve hata yönetimi
+   3) Araç segment filtreleme + Local Storage son filtre kaydı
+   4) Teklif / bütçe hesaplayıcı + Local Storage seçim kaydı
+   5) Test sürüşü / showroom randevu formu doğrulama
    ===================================================== */
+
+const STORAGE_SEPET_KEY = "coskun_galeri_secim_v1";
+const STORAGE_FILTRE_KEY = "coskun_galeri_filtre_v1";
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -27,57 +31,99 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    /* 2. ARAÇ SEGMENT FİLTRELEME */
-    const filterButtons = document.querySelectorAll(".filter-btn");
-    const menuSatirlari = document.querySelectorAll("#menu-tablosu tbody tr");
-
-    if (filterButtons.length > 0 && menuSatirlari.length > 0) {
-        filterButtons.forEach(function (buton) {
-            buton.addEventListener("click", function () {
-                filterButtons.forEach(function (btn) {
-                    btn.classList.remove("active");
-                });
-                this.classList.add("active");
-
-                const secilenKategori = this.getAttribute("data-kategori");
-
-                menuSatirlari.forEach(function (satir) {
-                    const satirKategorisi = satir.getAttribute("data-kategori");
-                    if (secilenKategori === "tumu" || secilenKategori === satirKategorisi) {
-                        satir.style.display = "";
-                    } else {
-                        satir.style.display = "none";
-                    }
-                });
-            });
-        });
+    /* YARDIMCI FONKSİYONLAR: LOCAL STORAGE & PARA FORMATI */
+    function formatPara(sayi) {
+        return Number(sayi || 0).toLocaleString("tr-TR") + " ₺";
     }
 
-    /* 3. TEKLİF & BÜTÇE HESAPLAYICI */
-    const adetInputlari = document.querySelectorAll(".urun-adet");
+    function kayitliSecimleriOku() {
+        try {
+            const ham = localStorage.getItem(STORAGE_SEPET_KEY);
+            const veri = ham ? JSON.parse(ham) : {};
+            return veri && typeof veri === "object" ? veri : {};
+        } catch (err) {
+            return {};
+        }
+    }
+
+    function secimleriKaydet(secimObjesi) {
+        try {
+            localStorage.setItem(STORAGE_SEPET_KEY, JSON.stringify(secimObjesi));
+        } catch (err) {
+            // Depolama erişilemezse uygulamanın çalışmasını engelleme
+        }
+    }
+
+    function kayitliFiltreyiOku() {
+        try {
+            return localStorage.getItem(STORAGE_FILTRE_KEY) || "tumu";
+        } catch (err) {
+            return "tumu";
+        }
+    }
+
+    function filtreyiKaydet(kategori) {
+        try {
+            localStorage.setItem(STORAGE_FILTRE_KEY, kategori);
+        } catch (err) {
+            // Sessizce geç
+        }
+    }
+
+    /* 2 & 3 & 4. ARAÇ PORTFÖYÜ (FETCH + FİLTRE + HESAPLAYICI + LOCAL STORAGE) */
+    const tabloGovdesi = document.getElementById("arac-tablo-govdesi");
+    const jsonDurumMesaji = document.getElementById("json-durum-mesaji");
+    const filterButtons = document.querySelectorAll(".filter-btn");
     const secilenListe = document.getElementById("secilen-urunler-listesi");
     const toplamTutarEl = document.getElementById("toplam-tutar");
     const sifirlaBtn = document.getElementById("hesap-sifirla-btn");
 
-    function formatPara(sayi) {
-        return sayi.toLocaleString("tr-TR") + " ₺";
+    let aktifKategori = kayitliFiltreyiOku();
+
+    function kategoriFiltresiniUygula(kategori) {
+        aktifKategori = kategori || "tumu";
+        filtreyiKaydet(aktifKategori);
+
+        filterButtons.forEach(function (btn) {
+            const btnKat = btn.getAttribute("data-kategori");
+            btn.classList.toggle("active", btnKat === aktifKategori);
+        });
+
+        const satirlar = document.querySelectorAll("#menu-tablosu tbody tr");
+        satirlar.forEach(function (satir) {
+            const satirKategorisi = satir.getAttribute("data-kategori");
+            if (aktifKategori === "tumu" || aktifKategori === satirKategorisi) {
+                satir.style.display = "";
+            } else {
+                satir.style.display = "none";
+            }
+        });
     }
 
     function hesabiGuncelle() {
         if (!secilenListe || !toplamTutarEl) return;
 
+        const adetInputlari = document.querySelectorAll(".urun-adet");
         let toplam = 0;
         secilenListe.innerHTML = "";
         let urunVarMi = false;
+        const guncelSecimler = {};
 
         adetInputlari.forEach(function (input) {
-            const adet = parseInt(input.value, 10);
+            let adet = parseInt(input.value, 10);
+            if (isNaN(adet) || adet < 0) {
+                adet = 0;
+                input.value = 0;
+            }
 
+            const aracId = input.getAttribute("data-id") || input.getAttribute("data-urun");
             if (adet > 0) {
+                guncelSecimler[aracId] = adet;
                 urunVarMi = true;
+
                 const satir = input.closest("tr");
-                const birimFiyat = parseFloat(satir.getAttribute("data-fiyat"));
-                const urunAdi = input.getAttribute("data-urun");
+                const birimFiyat = parseFloat(satir ? satir.getAttribute("data-fiyat") : 0) || 0;
+                const urunAdi = input.getAttribute("data-urun") || "";
                 const araToplam = adet * birimFiyat;
 
                 toplam += araToplam;
@@ -95,6 +141,8 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
 
+        secimleriKaydet(guncelSecimler);
+
         if (!urunVarMi) {
             secilenListe.innerHTML = '<li class="bos-mesaj">Henüz araç seçilmedi.</li>';
         }
@@ -102,25 +150,111 @@ document.addEventListener("DOMContentLoaded", function () {
         toplamTutarEl.textContent = formatPara(toplam);
     }
 
-    if (adetInputlari.length > 0) {
-        adetInputlari.forEach(function (input) {
-            input.addEventListener("input", function () {
-                if (this.value !== "" && Number(this.value) < 0) this.value = 0;
+    function aracTablosunuOlustur(araclar) {
+        if (!tabloGovdesi) return;
+
+        const kayitliSecimler = kayitliSecimleriOku();
+        tabloGovdesi.innerHTML = "";
+
+        araclar.forEach(function (arac) {
+            const tr = document.createElement("tr");
+            tr.setAttribute("data-kategori", arac.category);
+            tr.setAttribute("data-fiyat", arac.price);
+
+            const tamAd = `${arac.year} ${arac.brand} ${arac.model}`;
+            const kayitliAdet = parseInt(kayitliSecimler[arac.id] ?? kayitliSecimler[tamAd] ?? 0, 10) || 0;
+
+            const tdAd = document.createElement("td");
+            const strongAd = document.createElement("strong");
+            strongAd.textContent = tamAd;
+            tdAd.appendChild(strongAd);
+
+            const tdSegment = document.createElement("td");
+            tdSegment.textContent = arac.segmentLabel || arac.category;
+
+            const tdOzellik = document.createElement("td");
+            tdOzellik.textContent = arac.specs;
+
+            const tdFiyat = document.createElement("td");
+            tdFiyat.textContent = formatPara(arac.price);
+
+            const tdAdet = document.createElement("td");
+            const inputAdet = document.createElement("input");
+            inputAdet.type = "number";
+            inputAdet.className = "urun-adet";
+            inputAdet.min = "0";
+            inputAdet.max = "5";
+            inputAdet.value = String(kayitliAdet);
+            inputAdet.setAttribute("data-id", arac.id);
+            inputAdet.setAttribute("data-urun", tamAd);
+            inputAdet.setAttribute("aria-label", `${tamAd} adedi`);
+
+            inputAdet.addEventListener("input", function () {
+                if (this.value !== "" && Number(this.value) < 0) {
+                    this.value = 0;
+                }
                 hesabiGuncelle();
+            });
+
+            tdAdet.appendChild(inputAdet);
+            tr.append(tdAd, tdSegment, tdOzellik, tdFiyat, tdAdet);
+            tabloGovdesi.appendChild(tr);
+        });
+
+        kategoriFiltresiniUygula(aktifKategori);
+        hesabiGuncelle();
+    }
+
+    async function araclariYukle() {
+        if (!tabloGovdesi) return;
+
+        try {
+            const response = await fetch("data.json");
+            if (!response.ok) {
+                throw new Error("HTTP durum kodu: " + response.status);
+            }
+            const veri = await response.json();
+            if (!Array.isArray(veri) || veri.length === 0) {
+                throw new Error("Araç listesi boş veya geçersiz.");
+            }
+
+            if (jsonDurumMesaji) {
+                jsonDurumMesaji.className = "mesaj-kutusu";
+                jsonDurumMesaji.textContent = "";
+            }
+
+            aracTablosunuOlustur(veri);
+        } catch (err) {
+            if (jsonDurumMesaji) {
+                jsonDurumMesaji.className = "mesaj-kutusu hata";
+                jsonDurumMesaji.textContent =
+                    "Araç verileri (data.json) yüklenirken bir hata oluştu. Projeyi Live Server üzerinden çalıştırdığınızdan emin olun.";
+            }
+        }
+    }
+
+    if (filterButtons.length > 0) {
+        filterButtons.forEach(function (buton) {
+            buton.addEventListener("click", function () {
+                const secilenKategori = this.getAttribute("data-kategori") || "tumu";
+                kategoriFiltresiniUygula(secilenKategori);
             });
         });
     }
 
     if (sifirlaBtn) {
         sifirlaBtn.addEventListener("click", function () {
-            adetInputlari.forEach(function (input) {
+            document.querySelectorAll(".urun-adet").forEach(function (input) {
                 input.value = 0;
             });
+            secimleriKaydet({});
             hesabiGuncelle();
         });
     }
 
-    /* 4. RANDEVU FORMU DOĞRULAMA */
+    araclariYukle();
+
+    /* 5. RANDEVU FORMU DOĞRULAMA */
     const rezervasyonFormu = document.getElementById("rezervasyon-formu");
     const sonucMesaji = document.getElementById("form-sonuc-mesaji");
     const tarihInput = document.getElementById("tarih");

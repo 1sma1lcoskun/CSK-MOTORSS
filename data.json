@@ -1,0 +1,62 @@
+[
+  {
+    "id": "bmw-420d",
+    "brand": "BMW",
+    "model": "420d M Sport",
+    "year": 2015,
+    "category": "coupe",
+    "segmentLabel": "Coupe",
+    "specs": "2.0 Dizel 190 HP, Otomatik, 138.000 km, Boyasız-Değişensiz",
+    "price": 1685000
+  },
+  {
+    "id": "bmw-420i",
+    "brand": "BMW",
+    "model": "420i Gran Coupe",
+    "year": 2015,
+    "category": "coupe",
+    "segmentLabel": "Coupe",
+    "specs": "1.6 Benzin 170 HP, Otomatik, 149.000 km, Sunroof, M Paket",
+    "price": 1590000
+  },
+  {
+    "id": "mb-c180",
+    "brand": "Mercedes-Benz",
+    "model": "C 180 AMG",
+    "year": 2016,
+    "category": "sedan",
+    "segmentLabel": "Sedan",
+    "specs": "1.6 Benzin 156 HP, 7G-Tronic, 112.000 km, Panoramik Tavan",
+    "price": 1740000
+  },
+  {
+    "id": "bmw-320i",
+    "brand": "BMW",
+    "model": "320i ED Luxury Line",
+    "year": 2017,
+    "category": "sedan",
+    "segmentLabel": "Sedan",
+    "specs": "1.6 Benzin 170 HP, Otomatik, 126.000 km, Bej Deri Döşeme",
+    "price": 1420000
+  },
+  {
+    "id": "vw-golf",
+    "brand": "Volkswagen",
+    "model": "Golf 1.2 TSI",
+    "year": 2013,
+    "category": "hatchback",
+    "segmentLabel": "Hatchback",
+    "specs": "1.2 Turbo Benzin 105 HP, DSG, 145.000 km, Comfortline",
+    "price": 865000
+  },
+  {
+    "id": "opel-astra",
+    "brand": "Opel",
+    "model": "Astra 1.6 Edition",
+    "year": 2014,
+    "category": "hatchback",
+    "segmentLabel": "Hatchback",
+    "specs": "1.6 Benzin/LPG 115 HP, Manuel, 162.000 km, Çelik Jant",
+    "price": 645000
+  }
+]
