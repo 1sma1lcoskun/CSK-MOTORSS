@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Coşkun Galeri iletişim bilgileri, test sürüşü ve ekspertiz randevu formu. Ümraniye İstanbul showroomumuz için randevu oluşturun.">
+    <meta name="author" content="İsmail Hakkı Çoşkun">
+    <title>İletişim &amp; Randevu | Coşkun Galeri</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <a href="#icerik" class="skip-link">Ana içeriğe geç</a>
+
+    <!-- Üst Menü ve Navigasyon -->
+    <header id="ana-baslik">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Coşkun <span>Galeri</span></a>
+
+            <button type="button" id="mobil-menu-btn" class="hamburger" aria-label="Menüyü Aç/Kapat" aria-expanded="false" aria-controls="ana-nav">☰</button>
+
+            <nav id="ana-nav" aria-label="Ana Menü">
+                <ul class="nav-list">
+                    <li><a href="index.html">Ana Sayfa</a></li>
+                    <li><a href="araclar.html">Araç Portföyü &amp; Hesap</a></li>
+                    <li><a href="iletisim.html" class="active" aria-current="page">İletişim &amp; Randevu</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="icerik">
+
+        <section class="page-hero">
+            <div class="container">
+                <h1>İletişim ve Test Sürüşü Randevusu</h1>
+                <p>Araçlarımızı yakından incelemek, test sürüşü yapmak veya takas teklifi almak için randevu formunu doldurabilirsiniz.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="split-layout">
+                    <div class="form-card">
+                        <h2>Randevu Formu</h2>
+                        <p class="small-text">Yıldız (*) ile işaretli alanlar zorunludur.</p>
+                        <form id="rezervasyon-formu" novalidate>
+                            <div class="form-group">
+                                <label for="ad-soyad">Adınız ve Soyadınız *</label>
+                                <input type="text" id="ad-soyad" name="adSoyad" placeholder="Örn: İsmail Hakkı Çoşkun" autocomplete="name" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="telefon">Telefon Numaranız *</label>
+                                    <input type="tel" id="telefon" name="telefon" placeholder="05XX XXX XX XX" autocomplete="tel" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="eposta">E-Posta Adresiniz *</label>
+                                    <input type="email" id="eposta" name="eposta" placeholder="ornek@mail.com" autocomplete="email" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="tarih">Randevu Tarihi *</label>
+                                    <input type="date" id="tarih" name="tarih" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="saat">Saat Seçimi *</label>
+                                    <select id="saat" name="saat" required>
+                                        <option value="">Saat seçiniz...</option>
+                                        <option value="10:00">10:00 (Sabah İnceleme)</option>
+                                        <option value="12:30">12:30 (Öğle Test Sürüşü)</option>
+                                        <option value="15:00">15:00 (Ekspertiz &amp; Kontrol)</option>
+                                        <option value="17:30">17:30 (Akşamüstü Görüşme)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="kisi-sayisi">Katılımcı Sayısı (1 - 6 Kişi) *</label>
+                                    <input type="number" id="kisi-sayisi" name="kisiSayisi" min="1" max="6" value="1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="alan">İşlem Türü Tercihi</label>
+                                    <select id="alan" name="alan">
+                                        <option value="showroom">Showroom Araç İnceleme</option>
+                                        <option value="test-surusu">Test Sürüşü</option>
+                                        <option value="takas">Takas Değerlendirme</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="notlar">İlgilendiğiniz Araç veya Takas Notu</label>
+                                <textarea id="notlar" name="notlar" rows="3" placeholder="İlgilendiğiniz model, kredi talebi veya takas aracınızın bilgisini yazabilirsiniz..."></textarea>
+                            </div>
+
+                            <div class="form-group checkbox-group">
+                                <input type="checkbox" id="onay" name="onay" required>
+                                <label for="onay">Randevu ve iletişim bilgilerimin işlenmesine onay veriyorum. *</label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary full-width">Randevuyu Tamamla</button>
+                        </form>
+
+                        <div id="form-sonuc-mesaji" class="mesaj-kutusu" role="alert" aria-live="polite"></div>
+                    </div>
+
+                    <aside id="iletisim-bilgileri" class="info-card" aria-labelledby="bilgi-basligi">
+                        <h2 id="bilgi-basligi">İletişim Bilgilerimiz</h2>
+                        <p>Randevu oluşturduğunuz araç, seçtiğiniz saat aralığında test sürüşü ve ekspertiz incelemesi için hazır bulundurulur.</p>
+
+                        <ul class="contact-details">
+                            <li><strong>Adres:</strong> Altınşehir Mah. Alemdağ Cad. No: 148, Ümraniye / İstanbul</li>
+                            <li><strong>Telefon:</strong> <a href="tel:+902165553461">+90 (216) 555 34 61</a></li>
+                            <li><strong>E-Posta:</strong> <a href="mailto:info@coskungaleri.com">info@coskungaleri.com</a></li>
+                            <li><strong>Çalışma Saatleri:</strong> Hafta İçi 09:00 - 19:30 | Cumartesi 09:30 - 18:30</li>
+                        </ul>
+
+                        <div class="kurallar-kutusu">
+                            <h3>Showroom Bilgilendirmesi</h3>
+                            <ul>
+                                <li>Test sürüşleri için geçerli B sınıfı sürücü belgesi ibrazı gereklidir.</li>
+                                <li>Tüm araçlarımız dilediğiniz kurumsal ekspertiz firmasına açıktır.</li>
+                                <li>Randevu değişikliği için en az 2 saat önce bilgi vermeniz yeterlidir.</li>
+                            </ul>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section class="section bg-light">
+            <div class="container">
+                <h2 class="section-title">Showroomumuza Nasıl Ulaşabilirsiniz?</h2>
+                <p class="section-subtitle">Ümraniye Altınşehir lokasyonumuza hem toplu taşıma hem de özel aracınızla kolayca ulaşabilirsiniz.</p>
+                <div class="card-grid">
+                    <article class="card">
+                        <div class="card-body">
+                            <h3>Metro ile</h3>
+                            <p>M5 Üsküdar - Çekmeköy metro hattı Altınşehir istasyonundan çıkış yaptıktan sonra 3 dakikalık yürüme mesafesindeyiz.</p>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="card-body">
+                            <h3>Otobüs &amp; Minibüs ile</h3>
+                            <p>Alemdağ Caddesi üzerinden geçen tüm İETT hatları ile galeri önündeki durakta inebilirsiniz.</p>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="card-body">
+                            <h3>Özel Araç ile</h3>
+                            <p>Şile Otoyolu ve TEM Ümraniye bağlantısına 5 dakika mesafedeyiz. Misafirlerimiz için ücretsiz açık otoparkımız mevcuttur.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <h3>Coşkun Galeri</h3>
+                <p>Güven, kalite ve prestijli otomobillerin İstanbul'daki adresi.</p>
+            </div>
+            <div>
+                <h4>Çalışma Saatleri</h4>
+                <p>Hafta İçi: 09:00 - 19:30</p>
+                <p>Cumartesi: 09:30 - 18:30</p>
+            </div>
+            <div>
+                <h4>İletişim</h4>
+                <p>Altınşehir Mah. Alemdağ Cad. No: 148, Ümraniye / İstanbul</p>
+                <p>Tel: (0216) 555 34 61</p>
+                <p><a href="iletisim.html" class="footer-link">İletişim &amp; Randevu →</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Coşkun Galeri Otomotiv. Tüm Hakları Saklıdır.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
